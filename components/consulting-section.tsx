@@ -14,6 +14,7 @@ export function ConsultingSection({ locale = "ro" }: { locale?: Locale }) {
           src="/photos/14.png"
           alt=""
           fill
+          sizes="100vw"
           className="object-cover opacity-30"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-anthracite via-anthracite/90 to-anthracite/70" />
@@ -57,6 +58,7 @@ export function ConsultingSection({ locale = "ro" }: { locale?: Locale }) {
           src="/photos/4.jpg"
           alt=""
           fill
+          sizes="33vw"
           className="object-cover object-top opacity-50"
         />
         <div className="absolute inset-0 bg-gradient-to-l from-transparent to-anthracite" />

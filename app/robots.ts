@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://arofa.ro/sitemap.xml",
+    sitemap: "https://arofa.be/sitemap.xml",
   }
 }

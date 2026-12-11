@@ -4,7 +4,7 @@ import { AROFA_EMAIL, AROFA_PHONE } from '@/lib/contact-info'
 import './globals.css'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://arofa.ro'),
+  metadataBase: new URL('https://arofa.be'),
   title: 'AROFA | Ferestre, uși și sisteme de umbrire',
   description: 'Soluții configurabile pentru ferestre, uși, sisteme de umbrire și montaj, adaptate proiectelor rezidențiale, comerciale și industriale.',
   keywords: [
@@ -65,7 +65,7 @@ export default async function RootLayout({
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'AROFA',
-    url: 'https://arofa.ro',
+    url: 'https://arofa.be',
     email: AROFA_EMAIL,
     ...(phone ? { telephone: phone } : {}),
     sameAs: [
@@ -80,7 +80,7 @@ export default async function RootLayout({
       <body className="font-sans antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c") }}
         />
         {children}
       </body>

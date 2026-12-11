@@ -31,7 +31,7 @@ const baseSlides = [
     id: 3,
     title: "CONSILIERE",
     subtitle: "personalizată",
-    description: "Când alegi produsele AROFA, te bucuri și de consiliere personalizată. Imediat ce intri în showroomul nostru, vei fi însoțit în alegerea soluțiilor proiectate special pentru nevoile tale. Consilierii noștri de vânzări îți vor explica fiecare detaliu pentru ca tu să ai parte de confortul pe care ți-l dorești.",
+    description: "Când alegi produsele AROFA, beneficiezi și de consiliere personalizată. Echipa noastră te ajută să compari soluțiile și să alegi configurația potrivită pentru proiectul tău.",
     cta: "Cere oferta",
     ctaHref: "/solicita-oferta",
     image: "/photos/14.png"
@@ -132,6 +132,7 @@ export function ValueDetailsSlider({ locale = "ro" }: { locale?: Locale }) {
                 src={slide.image}
                 alt={slide.title}
                 fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover transition-transform duration-700"
               />
             </div>

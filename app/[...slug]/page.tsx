@@ -117,10 +117,10 @@ export default async function ContentPage({ params }: PageProps) {
   const mainPageSlugs = new Set(["usi", "usi-de-garaj-industriale", "ferestre", "sisteme-umbrire", "servicii-de-montaj", "despre-noi", "contact"])
   const relatedMainPages = page?.relatedLinks?.filter((link) => mainPageSlugs.has(link.href.replace(/^\//, "")))
   const actionCopy = {
-    ro: { eyebrow: "Acțiune directă", offerTitle: "Configurează cererea de ofertă", contactTitle: "Trimite un mesaj clar și complet", offerText: "Selectează categoriile relevante și descrie cerințele proiectului.", contactText: "Folosește formularul pentru întrebări, programări și clarificări despre produse sau montaj.", showroom: "Consultanță prin formular și programare în showroom.", social: "Canale sociale: Instagram, LinkedIn și Facebook AROFA" },
-    en: { eyebrow: "Direct enquiry", offerTitle: "Configure your quote request", contactTitle: "Send us a clear project enquiry", offerText: "Select the relevant categories and describe your project requirements.", contactText: "Use the form for questions, appointments and product or installation advice.", showroom: "Advice through the form and showroom appointments.", social: "Social channels: Instagram, LinkedIn and Facebook AROFA" },
-    fr: { eyebrow: "Demande directe", offerTitle: "Configurez votre demande de devis", contactTitle: "Envoyez-nous une demande claire", offerText: "Sélectionnez les catégories concernées et décrivez les exigences du projet.", contactText: "Utilisez le formulaire pour vos questions, rendez-vous et conseils sur les produits ou la pose.", showroom: "Conseil via le formulaire et rendez-vous au showroom.", social: "Réseaux sociaux : Instagram, LinkedIn et Facebook AROFA" },
-    nl: { eyebrow: "Directe aanvraag", offerTitle: "Stel uw offerteaanvraag samen", contactTitle: "Stuur ons een duidelijke projectaanvraag", offerText: "Selecteer de relevante categorieën en beschrijf uw projectvereisten.", contactText: "Gebruik het formulier voor vragen, afspraken en advies over producten of plaatsing.", showroom: "Advies via het formulier en afspraken in de showroom.", social: "Sociale kanalen: Instagram, LinkedIn en Facebook AROFA" },
+    ro: { eyebrow: "Acțiune directă", offerTitle: "Configurează cererea de ofertă", contactTitle: "Trimite un mesaj clar și complet", offerText: "Selectează categoriile relevante și descrie cerințele proiectului.", contactText: "Folosește formularul pentru întrebări și clarificări despre produse sau montaj.", advice: "Solicită consultanță prin formular, telefon sau WhatsApp.", social: "Canale sociale: Instagram, LinkedIn și Facebook AROFA" },
+    en: { eyebrow: "Direct enquiry", offerTitle: "Configure your quote request", contactTitle: "Send us a clear project enquiry", offerText: "Select the relevant categories and describe your project requirements.", contactText: "Use the form for questions and advice about products or installation.", advice: "Request advice by form, phone or WhatsApp.", social: "Social channels: Instagram, LinkedIn and Facebook AROFA" },
+    fr: { eyebrow: "Demande directe", offerTitle: "Configurez votre demande de devis", contactTitle: "Envoyez-nous une demande claire", offerText: "Sélectionnez les catégories concernées et décrivez les exigences du projet.", contactText: "Utilisez le formulaire pour vos questions et conseils sur les produits ou la pose.", advice: "Demandez conseil par formulaire, téléphone ou WhatsApp.", social: "Réseaux sociaux : Instagram, LinkedIn et Facebook AROFA" },
+    nl: { eyebrow: "Directe aanvraag", offerTitle: "Stel uw offerteaanvraag samen", contactTitle: "Stuur ons een duidelijke projectaanvraag", offerText: "Selecteer de relevante categorieën en beschrijf uw projectvereisten.", contactText: "Gebruik het formulier voor vragen en advies over producten of plaatsing.", advice: "Vraag advies via het formulier, telefoon of WhatsApp.", social: "Sociale kanalen: Instagram, LinkedIn en Facebook AROFA" },
   }[locale]
 
   if (!page) {
@@ -206,7 +206,7 @@ export default async function ContentPage({ params }: PageProps) {
                   <p>Email: <a className="hover:text-primary" href={`mailto:${AROFA_EMAIL}`}>{AROFA_EMAIL}</a></p>
                   <p>Telefon: <a className="hover:text-primary" href={`tel:${AROFA_PHONE.replace(/\s/g, "")}`}>{AROFA_PHONE}</a></p>
                   <p>Instagram: @arofa_romania</p>
-                  <p>{actionCopy.showroom}</p>
+                  <p>{actionCopy.advice}</p>
                 </div>
               </div>
             </aside>

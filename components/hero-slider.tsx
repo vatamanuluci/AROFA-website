@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { ChevronLeft, ChevronRight, Plus, HelpCircle, MessageSquare } from "lucide-react"
+import { ChevronLeft, ChevronRight, Plus, HelpCircle, MessageSquare, Pause, Play } from "lucide-react"
 import { copy, localizeHref, type Locale } from "@/lib/i18n"
 
 type HeroSlide = {
@@ -18,6 +18,9 @@ type HeroSlide = {
 
 export function HeroSlider({ locale = "ro" }: { locale?: Locale }) {
   const [currentSlide, setCurrentSlide] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
+  const [isHovered, setIsHovered] = useState(false)
+  const [hasFocus, setHasFocus] = useState(false)
   const text = copy[locale]
   const slides: HeroSlide[] = [
     { id: 1, title: "AROFA", subtitle: text.home.heroSubtitle, cta: text.home.learnMore, ctaHref: "/despre-noi", image: "/photos/10.png", windowImage: null },
@@ -34,13 +37,24 @@ export function HeroSlider({ locale = "ro" }: { locale?: Locale }) {
   }, [slides.length])
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (isPaused || isHovered || hasFocus || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const interval = setInterval(nextSlide, 6000)
     return () => clearInterval(interval)
-  }, [nextSlide])
+  }, [hasFocus, isHovered, isPaused, nextSlide])
+
+  const pauseLabel = locale === "ro" ? "Oprește derularea automată" : locale === "fr" ? "Mettre le défilement en pause" : locale === "nl" ? "Automatisch wisselen pauzeren" : "Pause automatic slides"
+  const playLabel = locale === "ro" ? "Pornește derularea automată" : locale === "fr" ? "Reprendre le défilement automatique" : locale === "nl" ? "Automatisch wisselen hervatten" : "Resume automatic slides"
 
   return (
-    <section className="relative bg-anthracite overflow-hidden">
+    <section
+      className="relative bg-anthracite overflow-hidden"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocusCapture={() => setHasFocus(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHasFocus(false)
+      }}
+    >
       {/* Slides */}
       <div className="relative min-h-[520px] sm:min-h-[560px] lg:min-h-[700px]">
         {slides.map((slide, index) => (
@@ -54,7 +68,7 @@ export function HeroSlider({ locale = "ro" }: { locale?: Locale }) {
             <div className="absolute right-0 top-0 bottom-0 w-full lg:w-[65%]">
               <Image
                 src={slide.image}
-                alt={slide.title}
+                alt=""
                 fill
                 sizes="(min-width: 1024px) 65vw, 100vw"
                 className="object-cover object-center"
@@ -75,6 +89,7 @@ export function HeroSlider({ locale = "ro" }: { locale?: Locale }) {
                         src={slide.windowImage}
                         alt="Window preview"
                         fill
+                        sizes="96px"
                         className="object-contain"
                       />
                     </div>
@@ -108,6 +123,19 @@ export function HeroSlider({ locale = "ro" }: { locale?: Locale }) {
       {/* Navigation Arrows */}
       <div className="absolute bottom-4 right-4 z-20 flex gap-2 sm:bottom-6 sm:right-6 lg:bottom-8 lg:right-8">
         <button
+          type="button"
+          onClick={() => {
+            setIsPaused((paused) => !paused)
+            if (isPaused) setHasFocus(false)
+          }}
+          aria-label={isPaused ? playLabel : pauseLabel}
+          aria-pressed={isPaused}
+          className="flex h-11 w-11 items-center justify-center border border-white/30 text-white transition-colors hover:bg-white/10 sm:h-12 sm:w-12"
+        >
+          {isPaused ? <Play className="h-5 w-5" aria-hidden="true" /> : <Pause className="h-5 w-5" aria-hidden="true" />}
+        </button>
+        <button
+          type="button"
           onClick={prevSlide}
           aria-label={locale === "ro" ? "Slide anterior" : "Previous slide"}
           className="flex h-11 w-11 items-center justify-center border border-white/30 text-white transition-colors hover:bg-white/10 disabled:opacity-50 sm:h-12 sm:w-12"
@@ -115,6 +143,7 @@ export function HeroSlider({ locale = "ro" }: { locale?: Locale }) {
           <ChevronLeft className="w-6 h-6" />
         </button>
         <button
+          type="button"
           onClick={nextSlide}
           aria-label={locale === "ro" ? "Slide următor" : "Next slide"}
           className="flex h-11 w-11 items-center justify-center border border-white/30 text-white transition-colors hover:bg-white/10 sm:h-12 sm:w-12"

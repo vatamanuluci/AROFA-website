@@ -1,6 +1,5 @@
 import { Resend } from "resend"
 import { NextResponse } from "next/server"
-import { AROFA_EMAIL } from "@/lib/contact-info"
 
 type InquiryPayload = {
   firstName?: unknown
@@ -40,6 +39,9 @@ export async function POST(request: Request) {
       if (value.resetAt <= now) attempts.delete(key)
     }
   }
+  if (!attempts.has(ip) && attempts.size >= 5000) {
+    return NextResponse.json({ code: "RATE_LIMITED" }, { status: 429 })
+  }
   const current = attempts.get(ip)
   if (current && current.resetAt > now && current.count >= RATE_LIMIT) {
     return NextResponse.json({ code: "RATE_LIMITED" }, { status: 429 })
@@ -49,6 +51,15 @@ export async function POST(request: Request) {
     : { count: 1, resetAt: now + RATE_WINDOW })
 
   let payload: InquiryPayload
+  const contentLength = Number(request.headers.get("content-length") ?? 0)
+  if (contentLength > 16_384) {
+    return NextResponse.json({ code: "INVALID_REQUEST" }, { status: 413 })
+  }
+
+  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+    return NextResponse.json({ code: "INVALID_REQUEST" }, { status: 415 })
+  }
+
   try {
     payload = await request.json() as InquiryPayload
   } catch {
@@ -68,19 +79,21 @@ export async function POST(request: Request) {
   const timeSlot = clean(payload.timeSlot, 50)
   const message = clean(payload.message, 3000)
 
-  if (!firstName || !lastName || !emailPattern.test(email) || !phone || !subject || !city || !timeSlot || !message || !payload.consent) {
+  const validTimeSlot = ["Nu are importanță. Între 9-18.", "08-09", "09-10", "10-11", "11-12", "12-13", "13-14", "14-15", "15-16", "16-17", "17-18"].includes(timeSlot)
+  if (!firstName || !lastName || !emailPattern.test(email) || !phone || !subject || !city || !validTimeSlot || !message || payload.consent !== true) {
     return NextResponse.json({ code: "INVALID_FIELDS" }, { status: 400 })
   }
 
   const apiKey = process.env.RESEND_API_KEY
-  const to = process.env.BUSINESS_EMAIL || process.env.INQUIRY_TO_EMAIL || AROFA_EMAIL
-  if (!apiKey || !to) {
+  const to = process.env.INQUIRY_TO_EMAIL || process.env.BUSINESS_EMAIL
+  const from = process.env.INQUIRY_FROM_EMAIL
+  if (!apiKey || !to || !from) {
     return NextResponse.json({ code: "DELIVERY_NOT_CONFIGURED" }, { status: 503 })
   }
 
   const resend = new Resend(apiKey)
   const rows = [
-    ["Nume", firstName], ["Prenume", lastName], ["Email", email], ["Telefon", phone],
+    ["Prenume", firstName], ["Nume", lastName], ["Email", email], ["Telefon", phone],
     ["Companie", company || "-"], ["C.U.I.", cui || "-"], ["Subiect", subject],
     ["Localitate livrare și/sau montaj", city], ["Interval orar", timeSlot], ["Mesaj", message],
   ]
@@ -90,7 +103,7 @@ export async function POST(request: Request) {
 
   try {
     const { error } = await resend.emails.send({
-      from: process.env.INQUIRY_FROM_EMAIL || "Site AROFA <onboarding@resend.dev>",
+      from,
       to,
       replyTo: email,
       subject: `Mesaj de contact AROFA: ${subject.replace(/[\r\n]/g, " ")}`,
@@ -108,7 +121,7 @@ export async function POST(request: Request) {
   // Confirmation is best-effort: the Resend free tier may reject unverified recipients.
   try {
     const { error } = await resend.emails.send({
-      from: process.env.INQUIRY_FROM_EMAIL || "Site AROFA <onboarding@resend.dev>",
+      from,
       to: email,
       subject: "Am primit solicitarea ta",
       html: `<div style="font-family: Georgia, serif; max-width: 560px; margin: 0 auto;"><h1>Mulțumim, ${escapeHtml(firstName)}!</h1><p>Am primit mesajul tău și revenim în cel mai scurt timp.</p></div>`,

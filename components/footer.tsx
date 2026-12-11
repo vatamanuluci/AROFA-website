@@ -37,9 +37,7 @@ const footerLinks = {
     title: "Suport",
     links: [
       { label: "Contact", href: "/contact" },
-      { label: "Reprezentanțe", href: "/reprezentante" },
       { label: "Solicită oferta", href: "/solicita-oferta" },
-      { label: "Showroom virtual", href: "/showroom-virtual" },
       { label: "FAQ", href: "/faq" },
     ]
   },

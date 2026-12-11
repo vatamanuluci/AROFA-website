@@ -39,7 +39,7 @@ const basePages: SitePage[] = [
     seoTitle: "Tâmplărie din aluminiu pentru ferestre și uși | AROFA",
     description: "Soluții complete de tâmplărie din aluminiu pentru ferestre, uși de intrare și deschideri vitrate, potrivite proiectelor moderne și comerciale.",
     eyebrow: "Aluminiu",
-    intro: "Soluțiile AROFA din aluminiu sunt recomandate pentru locuințe contemporane, showroom-uri și spații comerciale unde contează stabilitatea, designul suplu și lumina naturală.",
+    intro: "Soluțiile AROFA din aluminiu sunt recomandate pentru locuințe contemporane și spații comerciale unde contează stabilitatea, designul suplu și lumina naturală.",
     highlights: [
       "Profile stabile pentru ferestre, uși de intrare și deschideri vitrate generoase",
       "Finisaje premium, culori variate și integrare elegantă în fațadă",
@@ -435,11 +435,10 @@ const basePages: SitePage[] = [
     intro: "Consultanții AROFA îți pot recomanda rapid soluția potrivită pentru proiectul tău și te pot ghida în alegerea produselor.",
     highlights: [
       "Discuții despre ofertă și specificații",
-      "Programare în showroom sau online",
+      "Consultanță prin telefon, WhatsApp sau formular",
       "Suport pentru proiecte rezidențiale și comerciale"
     ],
     relatedLinks: [
-      { label: "Reprezentanțe", href: "/reprezentante" },
       { label: "Reprezentanți vânzări directe", href: "/contact/reprezentanti" },
       { label: "Solicită oferta", href: "/solicita-oferta" }
     ],
@@ -462,30 +461,16 @@ const basePages: SitePage[] = [
   },
   {
     slug: ["reprezentante"],
-    title: "Reprezentanțe AROFA",
-    description: "Găsește reprezentanța AROFA potrivită pentru consultanță, ofertare și vizionare de produse.",
-    eyebrow: "Showroom",
-    intro: "Rețeaua AROFA de reprezentanțe și showroom-uri este gândită pentru a te apropia de produsele și consultanții noștri.",
+    title: "Consultanță AROFA",
+    description: "Discută cu echipa AROFA despre produse, ofertare și cerințele proiectului tău.",
+    eyebrow: "Consultanță",
+    intro: "Echipa AROFA te poate ajuta la distanță să compari soluțiile, să clarifici cerințele proiectului și să stabilești pașii următori.",
     highlights: [
       "Discuții directe cu consultanți specializați",
-      "Prezentare de produse și opțiuni",
+      "Discuții despre produse și opțiuni",
       "Sprijin pentru configurare și ofertare"
     ],
-    ctaLabel: "Programează o vizită",
-    ctaHref: "/contact"
-  },
-  {
-    slug: ["showroom-virtual"],
-    title: "Showroom virtual",
-    description: "Explorează soluțiile AROFA într-o experiență digitală clară și coerentă.",
-    eyebrow: "Experiență digitală",
-    intro: "Showroom-ul virtual te ajută să explorezi categoriile importante și să ajungi mai rapid la soluția relevantă pentru proiectul tău.",
-    highlights: [
-      "Acces rapid la categoriile principale",
-      "Experiență utilă înaintea unei discuții de ofertă",
-      "Bun punct de pornire pentru comparație"
-    ],
-    ctaLabel: "Solicită o prezentare",
+    ctaLabel: "Solicită consultanță",
     ctaHref: "/contact"
   },
   {

@@ -2,8 +2,9 @@ import type { MetadataRoute } from "next"
 import { indexableSitePages } from "@/lib/site-content"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://arofa.ro"
-  const lastModified = new Date("2026-09-30")
+  const baseUrl = "https://arofa.be"
+  // This sitemap is generated on build/deploy; avoid a hard-coded stale date.
+  const lastModified = new Date()
   const localizedEntries = (["en", "fr", "nl"] as const).flatMap((locale) => [
     {
       url: `${baseUrl}/${locale}`,

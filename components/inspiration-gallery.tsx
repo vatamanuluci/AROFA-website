@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ChevronLeft, ChevronRight, Instagram, Maximize2, Plus, X } from "lucide-react"
@@ -79,14 +79,35 @@ const galleryCopy: Record<Locale, { title: string; subtitle: string; follow: str
 export function InspirationGallery({ locale = "ro" }: { locale?: Locale }) {
   const text = galleryCopy[locale]
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
+  const openerRef = useRef<HTMLButtonElement | null>(null)
+  const dialogRef = useRef<HTMLDivElement | null>(null)
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null)
+  const isOpen = selectedIndex !== null
 
   useEffect(() => {
-    if (selectedIndex === null) return
+    if (!isOpen) {
+      openerRef.current?.focus()
+      return
+    }
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setSelectedIndex(null)
       if (event.key === "ArrowLeft") setSelectedIndex((current) => current === null ? null : (current - 1 + galleryImages.length) % galleryImages.length)
       if (event.key === "ArrowRight") setSelectedIndex((current) => current === null ? null : (current + 1) % galleryImages.length)
+      if (event.key === "Tab") {
+        const focusable = dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+        if (!focusable?.length) return
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault()
+          last.focus()
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault()
+          first.focus()
+        }
+      }
     }
+    closeButtonRef.current?.focus()
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = "hidden"
     window.addEventListener("keydown", closeOnEscape)
@@ -94,7 +115,7 @@ export function InspirationGallery({ locale = "ro" }: { locale?: Locale }) {
       document.body.style.overflow = previousOverflow
       window.removeEventListener("keydown", closeOnEscape)
     }
-  }, [selectedIndex])
+  }, [isOpen])
 
   const closeLabel = locale === "en" ? "Close gallery" : locale === "fr" ? "Fermer la galerie" : locale === "nl" ? "Galerij sluiten" : "Închide galeria"
   const previousLabel = locale === "en" ? "Previous image" : locale === "fr" ? "Image précédente" : locale === "nl" ? "Vorige afbeelding" : "Imaginea anterioară"
@@ -128,7 +149,10 @@ export function InspirationGallery({ locale = "ro" }: { locale?: Locale }) {
             <button
               type="button"
               key={image.id}
-              onClick={() => setSelectedIndex(index)}
+              onClick={(event) => {
+                openerRef.current = event.currentTarget
+                setSelectedIndex(index)
+              }}
               className="group relative aspect-square overflow-hidden bg-secondary text-left"
               aria-label={`${image.alt}. ${locale === "ro" ? "Deschide imaginea" : "Open image"}`}
             >
@@ -162,6 +186,7 @@ export function InspirationGallery({ locale = "ro" }: { locale?: Locale }) {
     </section>
     {selectedIndex !== null && (
       <div
+        ref={dialogRef}
         className="fixed inset-0 z-[110] flex items-center justify-center bg-black/95 p-3 sm:p-8"
         role="dialog"
         aria-modal="true"
@@ -171,6 +196,7 @@ export function InspirationGallery({ locale = "ro" }: { locale?: Locale }) {
         }}
       >
         <button
+          ref={closeButtonRef}
           type="button"
           onClick={() => setSelectedIndex(null)}
           className="absolute right-3 top-3 z-20 flex h-12 w-12 items-center justify-center bg-white/10 text-white transition-colors hover:bg-white/20 sm:right-6 sm:top-6"

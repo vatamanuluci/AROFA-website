@@ -31,6 +31,12 @@ const nextConfig = {
       ],
     }]
   },
+  async redirects() {
+    return [
+      { source: "/showroom-virtual", destination: "/ferestre", permanent: true },
+      { source: "/:locale(en|fr|nl)/showroom-virtual", destination: "/:locale/ferestre", permanent: true },
+    ]
+  },
 }
 
 export default nextConfig

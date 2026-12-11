@@ -14,60 +14,42 @@ const projects = {
   locuinte: [
     {
       id: 1,
-      title: "Vila Modernă București",
-      location: "București, România",
       image: "/photos/1.png"
     },
     {
       id: 2,
-      title: "Casa de Vacanță",
-      location: "Brașov, România",
       image: "/photos/11.png"
     },
     {
       id: 3,
-      title: "Apartament Penthouse",
-      location: "Cluj-Napoca, România",
       image: "/photos/19.png"
     },
   ],
   comerciale: [
     {
       id: 4,
-      title: "Centru de Afaceri",
-      location: "Timișoara, România",
       image: "/photos/5.png"
     },
     {
       id: 5,
-      title: "Hotel Boutique",
-      location: "Sibiu, România",
       image: "/photos/9.png"
     },
     {
       id: 6,
-      title: "Restaurant Modern",
-      location: "Constanța, România",
       image: "/photos/3.jpg"
     },
   ],
   publice: [
     {
       id: 7,
-      title: "Bibliotecă Municipală",
-      location: "Iași, România",
       image: "/photos/17.jpg"
     },
     {
       id: 8,
-      title: "Centru Cultural",
-      location: "Oradea, România",
       image: "/photos/18.jpg"
     },
     {
       id: 9,
-      title: "Spital Modern",
-      location: "Craiova, România",
       image: "/photos/21.jpg"
     },
   ],
@@ -98,11 +80,34 @@ export function ProjectsTabs({ locale = "ro" }: { locale?: Locale }) {
           
           {/* Tabs */}
           <div className="-mx-4 overflow-x-auto px-4 pb-1 lg:mx-0 lg:px-0">
-            <div className="flex min-w-max gap-2 sm:gap-3">
+            <div className="flex min-w-max gap-2 sm:gap-3" role="tablist" aria-label={text.title}>
             {localizedTabs.map((tab) => (
               <button
                 key={tab.id}
+                type="button"
+                role="tab"
+                id={`projects-tab-${tab.id}`}
+                aria-selected={activeTab === tab.id}
+                aria-controls={`projects-panel-${tab.id}`}
+                tabIndex={activeTab === tab.id ? 0 : -1}
                 onClick={() => setActiveTab(tab.id)}
+                onKeyDown={(event) => {
+                  const currentIndex = localizedTabs.findIndex((item) => item.id === tab.id)
+                  const nextIndex = event.key === "ArrowRight"
+                    ? (currentIndex + 1) % localizedTabs.length
+                    : event.key === "ArrowLeft"
+                      ? (currentIndex - 1 + localizedTabs.length) % localizedTabs.length
+                      : event.key === "Home"
+                        ? 0
+                        : event.key === "End"
+                          ? localizedTabs.length - 1
+                          : currentIndex
+                  if (nextIndex === currentIndex) return
+                  event.preventDefault()
+                  const nextTab = localizedTabs[nextIndex]
+                  setActiveTab(nextTab.id)
+                  event.currentTarget.parentElement?.querySelector<HTMLButtonElement>(`#projects-tab-${nextTab.id}`)?.focus()
+                }}
                 className={`min-h-11 whitespace-nowrap px-4 py-2 text-sm transition-colors ${
                   activeTab === tab.id
                     ? "bg-nardo text-white"
@@ -117,27 +122,34 @@ export function ProjectsTabs({ locale = "ro" }: { locale?: Locale }) {
         </div>
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects[activeTab as keyof typeof projects].map((project) => (
-            <div
-              key={project.id}
-              className="block relative overflow-hidden aspect-[3/2]"
-            >
-              <Image
-                src={project.image}
-                alt={`${text.inspiration}: ${text.items[project.id - 1]}`}
-                fill
-                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-anthracite/80 via-transparent to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                <h3 className="text-xl font-medium mb-1">{text.items[project.id - 1]}</h3>
-                <p className="text-white/70 text-sm">{text.inspiration}</p>
+        {Object.entries(projects).map(([category, categoryProjects]) => (
+          <div
+            key={category}
+            className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+            role="tabpanel"
+            id={`projects-panel-${category}`}
+            aria-labelledby={`projects-tab-${category}`}
+            tabIndex={0}
+            hidden={activeTab !== category}
+          >
+            {categoryProjects.map((project) => (
+              <div key={project.id} className="group relative aspect-[3/2] overflow-hidden">
+                <Image
+                  src={project.image}
+                  alt={`${text.inspiration}: ${text.items[project.id - 1]}`}
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-anthracite/80 via-transparent to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                  <h3 className="mb-1 text-xl font-medium">{text.items[project.id - 1]}</h3>
+                  <p className="text-sm text-white/70">{text.inspiration}</p>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ))}
 
       </div>
     </section>

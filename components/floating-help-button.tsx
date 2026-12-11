@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { HelpCircle, X, MessageSquare, Phone, MapPin, FileText } from "lucide-react"
+import { HelpCircle, X, MessageSquare, Phone, FileText } from "lucide-react"
 import Link from "next/link"
 import { whatsappConsultantHref } from "@/lib/contact-links"
 import { copy, localizeHref, type Locale } from "@/lib/i18n"
@@ -13,7 +13,6 @@ export function FloatingHelpButton({ locale = "ro" }: { locale?: Locale }) {
     { icon: FileText, label: text.nav.requestQuote, href: localizeHref("/solicita-oferta", locale) },
     { icon: MessageSquare, label: "WhatsApp", href: whatsappConsultantHref(locale), external: true },
     { icon: Phone, label: "Contact", href: localizeHref("/contact", locale) },
-    { icon: MapPin, label: text.home.findRepresentative, href: localizeHref("/reprezentante", locale) },
   ]
 
   return (
